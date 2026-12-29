@@ -1,8 +1,8 @@
 ! 观山规则包 v3（在线版，仅观山自有规则）
-! 构建时间：2026-12-27 18:03:03
+! 构建时间：2026-12-29 20:48:59
 ! 来源：观山基础清单 adhosts.txt + 真机实测补充域名 + 自有广告域名正则；不含任何第三方 / GitHub 规则包内容
-! 域名 221 · 正则 4 · $important 0 · 放行 11
-! 版本戳：v3|202612271803|d=221|r=4|i=0|a=11
+! 域名 223 · 正则 4 · $important 0 · 放行 11
+! 版本戳：v3|202612292048|d=223|r=4|i=0|a=11
 !
 ||123clouddrive.net^
 ||a.gdt.qq.com^
@@ -10,6 +10,7 @@
 ||ad.oceanengine.com^
 ||ad.toutiao.com^
 ||ad.zijieapi.com^
+||adcdn6.tencentmusic.com^
 ||adcolony.com^
 ||adkwai.com^
 ||admaster.com.cn^
@@ -61,6 +62,7 @@
 ||canvas-cdn.gdt.qq.com^
 ||chartboost.com^
 ||cjjd14.com^
+||cl-data.ads.heytapmobi.com^
 ||cnzz.com^
 ||code.poptm.com^
 ||comfylink.com^

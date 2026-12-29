@@ -36,7 +36,7 @@ Get-FileHash .\guanshan-android-0.2.8.apk -Algorithm SHA256
 - **HTTPDNS 漏拦修复**：
   - 域名关键词 `httpdns` / `httpsdns` / `http-dns` 在规则引擎入口直接判黑，新端点无需等规则包收录。
   - 全流量 NAT 层按社区 HTTPDNS 服务端 IP/CIDR 拦截 80/443/8080/8443 的直连（不拦 53/853，避免误伤普通 DNS/DoT），HTTPDNS 接口拿到的 IP 直连会被直接 RST 或回 ICMP 不可达。
-  - HTTPDNS 响应自动识别：未登记域名按响应结构（host/域名字段 + IP + TTL）识别并持久化为端点，随后按规则清洗命中域名的 IP；新增 `httpdns.gslb.yy.com`、`httpdns.bcelive.com`、`httpdns.ocloud.oppomobile.com`、`amdcopen.m.taobao.com`、`amdcwiptibfy.in` 与 `/https?dns/`，当前 Gitee 自有规则 **221 个域名 + 4 条正则 + 11 条放行**。
+  - HTTPDNS 响应自动识别：未登记域名按响应结构（host/域名字段 + IP + TTL）识别并持久化为端点，随后按规则清洗命中域名的 IP；新增 `httpdns.gslb.yy.com`、`httpdns.bcelive.com`、`httpdns.ocloud.oppomobile.com`、`amdcopen.m.taobao.com`、`amdcwiptibfy.in` 与 `/https?dns/`，当前 Gitee 自有规则 **223 个域名 + 4 条正则 + 11 条放行**。
   - 注意：IP 阻断仅在全流量接管（增强）开启时生效；仅 DNS 模式只能拦域名与 DNS 规则。
 - **网页元素隐藏与 HTML 过滤**：
   - 支持 GOODBYEADS 的 `##` / `#?#` / `#$#` / `#%#` 元素与脚本规则、高级限定 `[$domain=…,path=…,url=…]`，以及 `$$` / `$@$` HTML 元素删除规则（内置 69,114 条元素规则 + 296 条 HTML 规则）。
@@ -68,8 +68,8 @@ Get-FileHash .\guanshan-android-0.2.8.apk -Algorithm SHA256
 
 ## 规则包
 
-- `rules/guanshan-rules.txt`：观山自有在线规则包（221 个域名 + 4 条正则 + 11 条放行）
-- `rules/guanshan-rules.version`：版本戳 `v3|202612271803|d=221|r=4|i=0|a=11`
+- `rules/guanshan-rules.txt`：观山自有在线规则包（223 个域名 + 4 条正则 + 11 条放行）
+- `rules/guanshan-rules.version`：版本戳 `v3|202612292048|d=223|r=4|i=0|a=11`
 - App 每周拉取 Gitee 规则包：<https://gitee.com/zqan/guanshan-release/raw/master/rules/guanshan-rules.txt>
 - 版本戳：<https://gitee.com/zqan/guanshan-release/raw/master/rules/guanshan-rules.version>
 
