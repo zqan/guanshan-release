@@ -10,9 +10,11 @@
 
 ## 下载与校验
 
-- GitHub：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
+- GitHub（ghproxy.io 加速）：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
+  校验：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk.sha256>
+- GitHub 直连：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
   校验：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk.sha256>
-- Gitee：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
+- Gitee 备用：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
   校验：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk.sha256>
 - 仓库内留档：`成品/guanshan-android-0.2.9.apk`、`成品/guanshan-android-0.2.9.apk.sha256`
 
