@@ -2,27 +2,27 @@
 
 安卓手机上的 DNS 解析与去广告工具：**只做 DNS 过滤和广告拦截**，不抓包、不下载视频、不需要装证书或 root。
 
-- 当前版本：**0.2.9**（versionCode 11，正式版）
-- 更新日期：2026-12-29
-- 成品：`guanshan-android-0.2.9.apk`（22,692,734 B，正式签名 release），校验值见发行附件 `.sha256`
+- 当前版本：**0.2.10**（versionCode 12，正式版）
+- 更新日期：2026-12-30
+- 成品：`guanshan-android-0.2.10.apk`（22,829,598 B，正式签名 release），校验值见发行附件 `.sha256`
 - 包名 `com.sjdl.app.debug`，最低 Android 10（API 29），目标 API 35
 - 源码在 GitHub 私有仓库 [`zqan/guanshan`](https://github.com/zqan/guanshan) 维护，不在本仓库公开
 
 ## 下载与校验
 
-- GitHub（ghproxy.io 加速）：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
-  校验：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk.sha256>
-- GitHub 直连：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
-  校验：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk.sha256>
-- Gitee 备用：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk>
-  校验：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.9/guanshan-android-0.2.9.apk.sha256>
-- 仓库内留档：`成品/guanshan-android-0.2.9.apk`、`成品/guanshan-android-0.2.9.apk.sha256`
+- GitHub（ghproxy.io 加速）：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk>
+  校验：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
+- GitHub 直连：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk>
+  校验：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
+- Gitee 备用：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk>
+  校验：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
+- 仓库内留档：`成品/guanshan-android-0.2.10.apk`、`成品/guanshan-android-0.2.10.apk.sha256`
 
 ```powershell
-Get-FileHash .\guanshan-android-0.2.9.apk -Algorithm SHA256
-# 6E419B149562E5FABD53E1CB132C8C03B2F4E8BBAB3D3D8D2A1C68AC0D4A1640
-# 22,692,734 B（release）
-# 与发行附件 guanshan-android-0.2.9.apk.sha256 比对
+Get-FileHash .\guanshan-android-0.2.10.apk -Algorithm SHA256
+# AC977AECC8C67432C3F83FCED4AFF120C371A684003A9AEDCB60FE54C36B8B1B
+# 22,829,598 B（release）
+# 与发行附件 guanshan-android-0.2.10.apk.sha256 比对
 ```
 
 ## 安装
@@ -33,33 +33,31 @@ Get-FileHash .\guanshan-android-0.2.9.apk -Algorithm SHA256
 3. 首次打开按引导授予 VPN 权限并开启防护；底部分「主页 / 防护 / 统计 / 设置」四页。
 4. 旧版（≤0.2.7）的更新检查与规则地址原指向小工具仓库，迁出后不会自动更新，需要手动安装一次 0.2.8 或更新版本；之后恢复自动更新与规则更新。
 
-## 这一版有什么（0.2.9，2026-12-29 正式版）
+## 这一版有什么（0.2.10，2026-12-30 正式版）
 
-- **全新 AdGuard Android 4.x 风格界面**：白底浅灰、AdGuard 绿主色与橙色关闭态、白卡片；底部四页「主页 / 防护 / 统计 / 设置」，主页保留六个快捷开关、保护大开关与三张统计卡，防护页按「最近拦截 / 请求日志 / 我的规则 / 自动收集」分栏。
-- **动作规则与网络过滤增强**：
-  - 支持 `$removeparam`、`$redirect` / `$redirect-rule`、`$csp`、`$header` / `$removeheader`、`$cookie`、`$replace`、`$jsonprune`、`$xmlprune`、`$hls`、`$permissions`、`$urltransform`，以及 `$domain` / `$to` / `$denyallow` / `$third-party` / `$method` 上下文和 `@@` 例外；规则基址支持 `/pattern/flags` 与 `$match-case`。
-  - `$csp` 支持值级例外（如 `@@...$csp=frame-src 'none'` 只豁免同值规则）。
-  - HTML 注入提前到 `<head>` 开头并早于站内内联脚本；注入时剥离上游 CSP 响应头与 `<meta>` CSP；站点专属隐藏规则不再按首屏 token 裁剪，动态插入的广告元素也能隐藏。
-- **网页元素隐藏与脚本运行时**：
-  - 支持 GOODBYEADS 的 `##` / `#?#` / `#$#` / `#%#` 元素与脚本规则、高级限定与 `$$` / `$@$` HTML 规则；扩展 CSS 补 `:has-text`、`:xpath`、`:watch-attr`、`:matches-media`、`:remove-attr`、`:remove-class` 等。
-  - 脚本运行时按页面实际调用按需拼装（不再整包注入），补齐 13 个空实现 scriptlet；重写 `json-prune` 为 JSONPath 裁剪引擎，修复 `json-prune-fetch-response` / `json-prune-xhr-response` 与空参数占位传参问题。
-  - 只对能 MITM 的网页生效（不认用户 CA 的浏览器和原生 App 界面不生效）。
-- **DNS 与 HTTPDNS 增强**：
-  - 规则支持 `$dnsrewrite`（A/AAAA/CNAME/TXT/HTTPS/SVCB、REFUSED/NXDOMAIN）与 `$dnstype`；HTTPS/SVCB 响应剥离 `ech`。
-  - 拦截模式支持 `0.0.0.0` / `NXDOMAIN` / `REFUSED` / 自定义 IPv4，NXDOMAIN/NODATA 负缓存；HTTPDNS 端点域名、关键词与 CIDR 直连拦截继续补强；相同上游查询并发合并且上游只查一轮。
-  - 请求日志持久化到 `files/dns_query.log`，按规则来源标注命中原因并支持导出 CSV。
-- **规则源与稳定性**：GitHub 规则包启用 ETag / Last-Modified 条件请求，304 时跳过下载与清洗；规则更新/导入后重载并清理 DNS 负缓存，新增入口缓存上限避免长期运行内存增长。
-- **0.2.8 起已有**：HTTPDNS 漏拦修复、全流量控件与 Cubic 拥塞控制、未知长度大响应 OOM 修复、红果 CDN 不进 MITM、QUIC SNI 选择性放行、Wi-Fi 伪装无 IPv6。
+- **IPv6 全流量管控**：
+  - 全流量下所有 IPv6 模式都始终接管进 tun、绝不回落物理网络；Wi-Fi/有线与移动数据可分别选择「自动 / 强制双栈 / 仅 IPv4」。
+  - 「自动」按物理承载是否真有公网 IPv6 出口判定：没有全局 IPv6 或没有真实默认路由时自动回空 AAAA、剔除 HTTPDNS 中的 IPv6 地址；旧「无 IPv6」手动开关已移除。
+  - API 33+ 使用 `::/0` 加 `excludeRoute` 排除链路本地、组播与 ULA，同时保留 tun 自身网段；Android 10~12 使用 `2000::/3` + `64:ff9b::/96` 公网分段。v6 路由写入失败时由系统直接阻断 IPv6，不放行到物理网络。
+  - 补齐 IPv6 DNS（UDP/TCP 53）、ICMPv6 Echo、端口不可达与 Packet Too Big、IPv6 扩展头剥除、IPv4/IPv6 有界分片重组、孤立 TCP RST 与真实 PMTU 反馈。
+  - 纯 IPv6 承载支持 RFC 7050 NAT64 前缀探测与 DNS64 AAAA 合成（保留 CNAME 链与逐条 TTL），并支持 HTTPS/SVCB 应答附加 AAAA 合成。
+- **HTTPS / MITM 加固**：
+  - MITM 上游连接固定绑定物理网络，不再绕回自己的 tun；支持 `Transfer-Encoding: chunked` 请求体、请求头 32KB / 请求体 16MB 边界与 WebSocket/Upgrade 透传。
+  - 修复 CONNECT 预读吞掉 ClientHello、证书信任缓存 5 秒失效、非 443 端口与 IPv6 字面量证书/上游链路、HTTP/1.1 keep-alive 复用与流式响应中断误写 502 等问题。
+- **HTTP/2 MITM**：新增 `H2ServerConnection`（复用 OkHttp 内部 h2 服务端），ALPN 协商 `h2` / `http/1.1`，支持并发多路复用、POST 与流式正文；h2 与 HTTP/1.1 响应统一剥离 `Alt-Svc`，减少已接管域名的 HTTP/3 逃逸。
+- **HTTP/3（QUIC）**：修复 QUIC Initial 密钥派生（补齐 RFC 9001 `client in` 标签），支持 v1/v2、CRYPTO 乱序合并、ClientHello 跨多个 Initial 等待期间暂存并重放；修复 `*##` 全域通配符导致所有域名被误判进 MITM；QUIC SNI 支持 allow / block / mitm-block 选择性处理。
+- **AdGuard 规则语义补齐**：支持 `$app`、`$badfilter`、`$domain`/`$to`/`$from` 正则与通配、`$header`/`$removeheader`、`$cookie`、`$redirect`、`$urltransform`、`$content`、`#@#` 脚本例外、`!#if`/`!#else`/`!#endif`/`!#include` 预处理器；DNS `$dnsrewrite` 补齐 NS/PTR/MX/SRV；JSONPath 裁剪支持顶层数组、索引与递归键。
+- **自更新**：升级主地址改为 GitHub 成品直链走 ghproxy.io 加速，失败自动回退 Gitee 发行版附件。
 
-## 上一版有什么（0.2.8，2026-12-27 正式版）
+## 上一版有什么（0.2.9，2026-12-29 正式版）
 
-- HTTPDNS 端点自动识别/关键词硬拦/IP CIDR 阻断；网页元素隐藏与 HTML 过滤；全流量性能与 OOM 修复；Wi-Fi 伪装无 IPv6；QUIC SNI 选择性放行；App 内更新与 Gitee 规则包地址迁移到 `zqan/guanshan-release`。
+- 全新 AdGuard Android 4.x 风格界面（主页 / 防护 / 统计 / 设置）；动作规则与 DNS 重写、HTTPDNS 增强、元素隐藏与 HTML 过滤、脚本运行时与 JSONPath 裁剪；规则源 ETag 条件请求。
 
 ## 能拦什么、拦不住什么
 
-**能拦**：有独立域名的开屏广告、贴片广告、信息流广告与埋点上报；网页内嵌广告元素与经 MITM 的请求动作规则；HTTPDNS 端点与常见 HTTPDNS 服务端直连。
+**能拦**：有独立域名的开屏广告、贴片广告、信息流广告与埋点上报；网页内嵌广告元素与经 MITM 的请求动作规则；HTTPDNS 端点与常见 HTTPDNS 服务端直连；全流量下的 IPv4/IPv6 转发与 QUIC SNI 选择性拦截。
 
-**拦不住**：抖音、快手信息流里与正片同域同构的广告；走私有 DNS/DoH 且未命中 HTTPDNS 端点的直连；IPv6 字面量直连（全流量只接管 IPv4）。DNS 层只看得到走系统解析的域名。
+**拦不住**：抖音、快手信息流里与正片同域同构的广告；走私有 DNS/DoH 且未命中 HTTPDNS 端点的直连；证书固定的 App 不进入 MITM 的 HTTPS 内容；未命中规则的 QUIC 加密载荷。DNS 层只负责解析策略，真实内容过滤依赖全流量 SNI/MITM/HTTPDNS。
 
 **可能有副作用**：个别 App 的统计、推送、图片 CDN 和广告共用域名。发现某个 App 变慢或图片不显示，去「请求日志」找到域名加进白名单或用户黑名单。
 
