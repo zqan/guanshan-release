@@ -65,8 +65,10 @@ Get-FileHash .\guanshan-android-0.2.10.apk -Algorithm SHA256
 
 - `rules/guanshan-rules.txt`：观山自有在线规则包（223 个域名 + 4 条正则 + 11 条放行）
 - `rules/guanshan-rules.version`：版本戳 `v3|202612292048|d=223|r=4|i=0|a=11`
-- App 每周拉取 Gitee 规则包：<https://gitee.com/zqan/guanshan-release/raw/master/rules/guanshan-rules.txt>
-- 版本戳：<https://gitee.com/zqan/guanshan-release/raw/master/rules/guanshan-rules.version>
+- 在线规则包（ghproxy 代理直链）：<https://ghproxy.io/https://raw.githubusercontent.com/zqan/guanshan-release/master/rules/guanshan-rules.txt>
+  原始直链：<https://raw.githubusercontent.com/zqan/guanshan-release/master/rules/guanshan-rules.txt>
+- 版本戳（ghproxy 代理直链）：<https://ghproxy.io/https://raw.githubusercontent.com/zqan/guanshan-release/master/rules/guanshan-rules.version>
+  原始直链：<https://raw.githubusercontent.com/zqan/guanshan-release/master/rules/guanshan-rules.version>
 
 ## 说明
 
