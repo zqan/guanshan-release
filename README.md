@@ -14,8 +14,6 @@
   校验：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
 - GitHub 直连：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk>
   校验：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
-- Gitee 备用：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk>
-  校验：<https://gitee.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
 - 仓库内留档：`成品/guanshan-android-0.2.10.apk`、`成品/guanshan-android-0.2.10.apk.sha256`
 
 ```powershell
@@ -47,7 +45,7 @@ Get-FileHash .\guanshan-android-0.2.10.apk -Algorithm SHA256
 - **HTTP/2 MITM**：新增 `H2ServerConnection`（复用 OkHttp 内部 h2 服务端），ALPN 协商 `h2` / `http/1.1`，支持并发多路复用、POST 与流式正文；h2 与 HTTP/1.1 响应统一剥离 `Alt-Svc`，减少已接管域名的 HTTP/3 逃逸。
 - **HTTP/3（QUIC）**：修复 QUIC Initial 密钥派生（补齐 RFC 9001 `client in` 标签），支持 v1/v2、CRYPTO 乱序合并、ClientHello 跨多个 Initial 等待期间暂存并重放；修复 `*##` 全域通配符导致所有域名被误判进 MITM；QUIC SNI 支持 allow / block / mitm-block 选择性处理。
 - **AdGuard 规则语义补齐**：支持 `$app`、`$badfilter`、`$domain`/`$to`/`$from` 正则与通配、`$header`/`$removeheader`、`$cookie`、`$redirect`、`$urltransform`、`$content`、`#@#` 脚本例外、`!#if`/`!#else`/`!#endif`/`!#include` 预处理器；DNS `$dnsrewrite` 补齐 NS/PTR/MX/SRV；JSONPath 裁剪支持顶层数组、索引与递归键。
-- **自更新**：升级主地址改为 GitHub 成品直链走 ghproxy.io 加速，失败自动回退 Gitee 发行版附件。
+- **自更新**：从 GitHub 成品仓读取发行版，下载主地址走 GitHub 成品直链 + ghproxy.io 加速，失败自动回退 GitHub 直连。
 
 ## 上一版有什么（0.2.9，2026-12-29 正式版）
 
