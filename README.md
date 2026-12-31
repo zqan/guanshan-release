@@ -2,25 +2,25 @@
 
 安卓手机上的 DNS 解析与去广告工具：**只做 DNS 过滤和广告拦截**，不抓包、不下载视频、不需要装证书或 root。
 
-- 当前版本：**0.2.10**（versionCode 12，正式版）
-- 更新日期：2026-12-30
-- 成品：`guanshan-android-0.2.10.apk`（22,829,598 B，正式签名 release），校验值见发行附件 `.sha256`
+- 当前版本：**0.2.11**（versionCode 13，正式版）
+- 更新日期：2026-12-31
+- 成品：`guanshan-android-0.2.11.apk`（22,835,414 B，正式签名 release），校验值见发行附件 `.sha256`
 - 包名 `com.sjdl.app.debug`，最低 Android 10（API 29），目标 API 35
 - 源码在 GitHub 私有仓库 [`zqan/guanshan`](https://github.com/zqan/guanshan) 维护，不在本仓库公开
 
 ## 下载与校验
 
-- GitHub（ghproxy.io 加速）：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk>
-  校验：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
-- GitHub 直连：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk>
-  校验：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.10/guanshan-android-0.2.10.apk.sha256>
-- 仓库内留档：`成品/guanshan-android-0.2.10.apk`、`成品/guanshan-android-0.2.10.apk.sha256`
+- GitHub（ghproxy.io 加速）：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.11/guanshan-android-0.2.11.apk>
+  校验：<https://ghproxy.io/https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.11/guanshan-android-0.2.11.apk.sha256>
+- GitHub 直连：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.11/guanshan-android-0.2.11.apk>
+  校验：<https://github.com/zqan/guanshan-release/releases/download/guanshan-android-0.2.11/guanshan-android-0.2.11.apk.sha256>
+- 仓库内留档：`成品/guanshan-android-0.2.11.apk`、`成品/guanshan-android-0.2.11.apk.sha256`
 
 ```powershell
-Get-FileHash .\guanshan-android-0.2.10.apk -Algorithm SHA256
-# AC977AECC8C67432C3F83FCED4AFF120C371A684003A9AEDCB60FE54C36B8B1B
-# 22,829,598 B（release）
-# 与发行附件 guanshan-android-0.2.10.apk.sha256 比对
+Get-FileHash .\guanshan-android-0.2.11.apk -Algorithm SHA256
+# 836C207F5C10EAA357285A82891359864391434DA082399ADE820CF510F0D367
+# 22,835,414 B（release）
+# 与发行附件 guanshan-android-0.2.11.apk.sha256 比对
 ```
 
 ## 安装
@@ -31,7 +31,20 @@ Get-FileHash .\guanshan-android-0.2.10.apk -Algorithm SHA256
 3. 首次打开按引导授予 VPN 权限并开启防护；底部分「主页 / 防护 / 统计 / 设置」四页。
 4. 旧版（≤0.2.7）的更新检查与规则地址原指向小工具仓库，迁出后不会自动更新，需要手动安装一次 0.2.8 或更新版本；之后恢复自动更新与规则更新。
 
-## 这一版有什么（0.2.10，2026-12-30 正式版）
+## 这一版有什么（0.2.11，2026-12-31 正式版）
+
+- **换网与出口绑定优化**：
+  - `physicalNetKey` 纳入 `networkHandle`，Wi‑Fi 换 AP、同网关/同 DNS 重连也能识别；网络回调注册失败自动回退普通回调，`onAvailable` 不再同步抢查网络属性。
+  - 换承载时立刻清空 DoT/DoH 连接池、Bootstrap 主机缓存与 DNS 缓存；所有上游 UDP/TCP socket 先绑定当前主物理承载，失败再退回 protect，减少切换窗口走错接口和旧连接超时。
+  - 新网络系统 DNS 暂未下发时最多等待 1.5 秒，不再回退 `cm.activeNetwork` 避免把 VPN 自身当物理 DNS；连续快速换网继续由 2 秒 debounce、5 秒宽限期与重建后补检收敛。
+- **IPv6 / NAT64 细节**：
+  - NAT64 换网立即作废旧前缀、已有前缀每 10 分钟刷新一次，前缀变化时版本号递增并清 DNS 缓存；纯 IPv6 承载优先原生 AAAA、IPv4 物理 DNS 自动经 NAT64 前缀嵌入。
+  - 合成 AAAA 的 TTL 上限 600 秒；HTTPS/SVCB 应答附加 AAAA 合成；IPv6 回包 UDP 上限 1452 字节；Rust IPv6 扩展头上限统一为 6 个。
+- **速度与占用**：
+  - DNS 入口改为单线程队列并空闲回收，缓存查找合并、查询日志限频发布、归属 UID 15 秒短缓存、普通域名快路径与规则装载内存优化。
+  - Rust 空闲 poll 超时放宽到 200ms，新增 HTTPDNS IP 缓存与端口索引，按 poll 就绪事件处理 TCP/UDP，复用收发缓冲与线程本地 UDP 打包缓冲，降低空闲唤醒与每包分配。
+
+## 上一版有什么（0.2.10，2026-12-30 正式版）
 
 - **IPv6 全流量管控**：
   - 全流量下所有 IPv6 模式都始终接管进 tun、绝不回落物理网络；Wi-Fi/有线与移动数据可分别选择「自动 / 强制双栈 / 仅 IPv4」。
@@ -47,7 +60,7 @@ Get-FileHash .\guanshan-android-0.2.10.apk -Algorithm SHA256
 - **AdGuard 规则语义补齐**：支持 `$app`、`$badfilter`、`$domain`/`$to`/`$from` 正则与通配、`$header`/`$removeheader`、`$cookie`、`$redirect`、`$urltransform`、`$content`、`#@#` 脚本例外、`!#if`/`!#else`/`!#endif`/`!#include` 预处理器；DNS `$dnsrewrite` 补齐 NS/PTR/MX/SRV；JSONPath 裁剪支持顶层数组、索引与递归键。
 - **自更新**：从 GitHub 成品仓读取发行版，下载主地址走 GitHub 成品直链 + ghproxy.io 加速，失败自动回退 GitHub 直连。
 
-## 上一版有什么（0.2.9，2026-12-29 正式版）
+## 更早版本（0.2.9，2026-12-29 正式版）
 
 - 全新 AdGuard Android 4.x 风格界面（主页 / 防护 / 统计 / 设置）；动作规则与 DNS 重写、HTTPDNS 增强、元素隐藏与 HTML 过滤、脚本运行时与 JSONPath 裁剪；规则源 ETag 条件请求。
 
